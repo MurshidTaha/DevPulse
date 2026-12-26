@@ -49,3 +49,14 @@ redirected to a 404 on the existing portfolio host. Use Hugging Face Static
 Spaces for the UI, with live state loaded from the public GitHub repository.
 GitHub Actions continues running the scheduled checks. Optional GitHub issue
 alerts are enabled and tested for incident lifecycle and deduplication.
+
+## Verified release
+
+- Public dashboard renders both real services and their observations.
+- Desktop and mobile browser checks passed; initial data showed six
+  successful observations across two endpoints.
+- GitHub workflow run 51961281375 passed, including alert synchronization.
+- Scheduled workflow configured at minute 13 and 43 UTC; initial workflow
+  runs were triggered by pushes. GitHub cron runs are best effort.
+- Live URL: https://tahagillani-devpulse.static.hf.space/
+- Cost: zero. Portfolio documentation and actual screenshot saved.

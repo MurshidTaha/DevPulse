@@ -36,3 +36,12 @@ credentials or private endpoints. Confirmed incidents appear on the dashboard an
 issues when github_issue_alerts is enabled. Recovery closes the corresponding issue.
 
 See PLAN.md for scope and design choices.
+
+## Live demo
+
+https://tahagillani-devpulse.static.hf.space/
+
+![Live dashboard](docs/dashboard.png)
+
+The deployment has been verified in a real browser. See CASE_STUDY.md for
+architecture, measured outcomes, and limitations.
