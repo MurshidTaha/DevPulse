@@ -1,4 +1,4 @@
-﻿const el=id=>document.getElementById(id);
+const el=id=>document.getElementById(id);
 function node(tag,text,className){const element=document.createElement(tag);if(text!==undefined)element.textContent=text;if(className)element.className=className;return element;}
 function date(value){return value?new Date(value).toLocaleString():'Never';}
 function metric(label,value,detail){const card=node('article',undefined,'metric');card.append(node('span',label),node('strong',value),node('small',detail));return card;}
@@ -36,4 +36,4 @@ function render(data){
     if(!incidents.length){el('incidents').append(node('p','No confirmed incidents in the recorded monitoring window.','empty'));return;}
     for(const incident of incidents){const row=node('article',undefined,'incident'),detail=node('div');detail.append(node('strong',incident.name),node('p',(incident.reason||'Check failed')+' · Opened '+date(incident.opened_at)),node('p',(incident.resolved_at?'Resolved '+date(incident.resolved_at):'Ongoing')+' · '+duration(incident.opened_at,incident.resolved_at)));row.append(detail,node('span',incident.resolved_at?'Resolved':'Investigating','status '+(incident.resolved_at?'':'down')));el('incidents').append(row);}
 }
-fetch('status.json',{cache:'no-store'}).then(response=>{if(!response.ok)throw new Error('Monitoring data unavailable');return response.json();}).then(render).catch(error=>{el('banner').className='banner degraded';el('overall').textContent='Status unavailable';el('overall-detail').textContent=error.message;el('incidents').replaceChildren(node('p','No monitoring data available.','empty'));});
+fetch(document.currentScript.dataset.statusUrl || 'status.json',{cache:'no-store'}).then(response=>{if(!response.ok)throw new Error('Monitoring data unavailable');return response.json();}).then(render).catch(error=>{el('banner').className='banner degraded';el('overall').textContent='Status unavailable';el('overall-detail').textContent=error.message;el('incidents').replaceChildren(node('p','No monitoring data available.','empty'));});

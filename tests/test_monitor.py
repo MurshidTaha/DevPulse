@@ -34,3 +34,12 @@ def test_retention_and_config_change():
     state = run(config, state, observation(False), "2026-12-26T11:00:00+00:00")
     assert len(state["monitors"][0]["history"]) == 1
     assert state["monitors"][0]["uptime_pct"] == 0
+
+def test_alert_planning():
+    from alerts import plan_alerts
+    monitor = {"id":"example","incidents":[{"resolved_at":None,"opened_at":"now"}]}
+    opened, closed = plan_alerts([monitor], [])
+    assert len(opened) == 1 and not closed
+    issue = {"number":4,"title":"DevPulse incident: example"}
+    assert plan_alerts([monitor],[issue]) == ([],[])
+    assert plan_alerts([{"id":"example","incidents":[]}],[issue]) == ([],[issue])

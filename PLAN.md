@@ -41,3 +41,11 @@ URL input on the public demo.
 4. Test success, failure, recovery, latency and retention.
 5. Publish the GitHub repository, enable Pages, execute and verify monitoring.
 6. Record a real screenshot and portfolio case study.
+
+## Deployment decision
+
+The initial GitHub Pages workflow succeeded, but the inherited custom domain
+redirected to a 404 on the existing portfolio host. Use Hugging Face Static
+Spaces for the UI, with live state loaded from the public GitHub repository.
+GitHub Actions continues running the scheduled checks. Optional GitHub issue
+alerts are enabled and tested for incident lifecycle and deduplication.

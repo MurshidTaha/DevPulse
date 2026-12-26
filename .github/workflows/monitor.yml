@@ -1,4 +1,4 @@
-name: Monitor and publish
+name: Monitor and update dashboard
 on:
   workflow_dispatch:
   schedule:
@@ -9,8 +9,7 @@ on:
       - 'site/status.json'
 permissions:
   contents: write
-  pages: write
-  id-token: write
+  issues: write
 concurrency:
   group: devpulse-monitor
   cancel-in-progress: false
@@ -35,17 +34,7 @@ jobs:
             git commit -m "Update service observations"
             git push
           fi
-      - uses: actions/configure-pages@v5
-      - uses: actions/upload-pages-artifact@v3
-        with:
-          path: site
-  deploy:
-    needs: monitor
-    runs-on: ubuntu-latest
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
-    steps:
-      - name: Deploy GitHub Pages
-        id: deployment
-        uses: actions/deploy-pages@v4
+      - name: Synchronize incident alerts
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python alerts.py --repo "${{ github.repository }}"
