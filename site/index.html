@@ -1,0 +1,21 @@
+﻿<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DevPulse | Service status</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header><a href="./" class="brand"><span class="logo">P</span> DevPulse<span class="brand-dot">.</span></a><a class="repo" href="https://github.com/MurshidTaha/DevPulse">GitHub ↗</a></header>
+<main>
+<div class="heading"><div><span class="eyebrow">SERVICE INTELLIGENCE</span><h1>System status</h1><p>Live availability and response time across monitored services.</p></div><span class="updated" id="updated">Loading checks...</span></div>
+<section class="banner" id="banner" aria-live="polite"><span class="indicator"></span><div><strong id="overall">Checking service health</strong><p id="overall-detail">Retrieving the latest monitoring results.</p></div></section>
+<div class="metrics" id="metrics"></div>
+<div class="section-title"><div><h2>Monitored services</h2><p>Availability history and current response times.</p></div><span id="window">Last 14 days</span></div>
+<div id="services" class="services"></div>
+<div class="section-title"><div><h2>Incident timeline</h2><p>Confirmed outages and recoveries.</p></div></div>
+<section class="timeline" id="incidents"><p class="empty">Loading incidents...</p></section>
+<footer><span>DevPulse · Open-source monitoring</span><span>Checks scheduled every 30 minutes · Best-effort delivery</span></footer>
+</main>
+<script src="dashboard.js"></script>
+</body></html>
