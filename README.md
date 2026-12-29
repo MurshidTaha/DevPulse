@@ -1,47 +1,23 @@
 # DevPulse
 
-Open-source uptime monitoring and public service status dashboard.
+Developer-owned GitHub and service monitoring dashboard by Muhammad Taha.
 
-## Run locally
+## GitHub workspace
 
-    python monitor.py
-    python -m http.server 8080 --directory site
+Connect any public GitHub username, select one of its repositories, and monitor workflow runs, CI success, commits, pull requests and open work. For private repositories, provide a fine-grained read-only personal access token with selected repository access and read permissions for metadata, Actions, contents, pull requests and issues. The token lives only in memory, is sent directly to GitHub's REST API, and disappears on disconnect or reload. Public unauthenticated GitHub requests have rate limits; use an appropriately scoped token if necessary. No server account or subscription is required.
 
-Open http://localhost:8080. Edit monitors.json to configure public HTTPS
-endpoints and expected status, failure threshold, request timeout and retention.
+The workspace does not load the developer's own repository by default. Refresh on demand or enable 60-second polling while the page is open. Only the selected repository is queried for its activity. Restricted endpoints show an unavailable state without hiding the remaining data.
 
-## How it works
+## Service monitoring
 
-The runner probes up to five endpoints concurrently, records HTTP status and
-latency, keeps a bounded history and opens incidents after consecutive failures.
-A successful probe closes the active incident. Uptime represents the fraction
-of retained successful checks, and p95 uses successful response latencies.
-The browser reads the generated status.json. The GitHub Actions workflow
-runs at minute 13 and 43 of every hour, persists the state in the repository,
-which the hosted dashboard reads from the public repository. Scheduled runs are best effort.
+Run `python monitor.py`, then `python -m http.server 8080 --directory site` for your own monitor feed. Edit `monitors.json` to configure public HTTPS endpoints, expected status, failures and retention. The Service status tab accepts any compatible public HTTPS `status.json` URL. The example feed is optional. GitHub Actions checks every 30 minutes on a best-effort schedule and records confirmed outages/recoveries. Use your own fork for your own scheduled monitors. Do not put credentials or private endpoints in public monitor configurations.
 
-## Tests
+## Verification
 
-    python -m pip install pytest
-    python -m pytest -q
+Run `python -m pytest -q` and `node --test tests/github.test.mjs` (Node.js 22+). Browser test: `python browser_smoke.py` (Playwright and Chrome). The optional `DEVPULSE_LIVE_TEST=1` uses the already-authenticated local GitHub CLI session in the local browser. Three Python monitoring tests, two API contract tests, a real authenticated GitHub browser connection, independent synthetic public/private account connections and responsive checks passed. The shared public test environment hit GitHub's unauthenticated rate limit; the interface correctly displays a retry/authentication message.
 
-## Free hosting
-
-GitHub standard runners for a public repository and a Hugging Face Static Space are used.
-To deploy your own fork, enable Actions and host the site folder with a
-data-status-url attribute on its dashboard script pointing to your public
-status.json URL. Use URLs you are authorized to monitor. The public
-configuration and status history are visible to anyone; do not include
-credentials or private endpoints. Confirmed incidents appear on the dashboard and open deduplicated GitHub
-issues when github_issue_alerts is enabled. Recovery closes the corresponding issue.
-
-See PLAN.md for scope and design choices.
-
-## Live demo
+## Live deployment
 
 https://tahagillani-devpulse.static.hf.space/
 
-![Live dashboard](docs/dashboard.png)
-
-The deployment has been verified in a real browser. See CASE_STUDY.md for
-architecture, measured outcomes, and limitations.
+![GitHub workspace on an authorized public repository](docs/github-workspace.png)

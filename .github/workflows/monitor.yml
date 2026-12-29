@@ -24,6 +24,10 @@ jobs:
           python-version: '3.12'
       - run: python -m pip install pytest
       - run: python -m pytest -q
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - run: node --test tests/github.test.mjs
       - run: python monitor.py
       - name: Save monitor history
         run: |

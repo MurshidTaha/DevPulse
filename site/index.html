@@ -1,21 +1,8 @@
-﻿<!doctype html>
-<html lang="en">
-<head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>DevPulse | Service status</title>
-<link rel="stylesheet" href="styles.css">
-</head>
-<body>
-<header><a href="./" class="brand"><span class="logo">P</span> DevPulse<span class="brand-dot">.</span></a><a class="repo" href="https://github.com/MurshidTaha/DevPulse">GitHub ↗</a></header>
-<main>
-<div class="heading"><div><span class="eyebrow">SERVICE INTELLIGENCE</span><h1>System status</h1><p>Live availability and response time across monitored services.</p></div><span class="updated" id="updated">Loading checks...</span></div>
-<section class="banner" id="banner" aria-live="polite"><span class="indicator"></span><div><strong id="overall">Checking service health</strong><p id="overall-detail">Retrieving the latest monitoring results.</p></div></section>
-<div class="metrics" id="metrics"></div>
-<div class="section-title"><div><h2>Monitored services</h2><p>Availability history and current response times.</p></div><span id="window">Last 14 days</span></div>
-<div id="services" class="services"></div>
-<div class="section-title"><div><h2>Incident timeline</h2><p>Confirmed outages and recoveries.</p></div></div>
-<section class="timeline" id="incidents"><p class="empty">Loading incidents...</p></section>
-<footer><span>DevPulse · Open-source monitoring</span><span>Checks scheduled every 30 minutes · Best-effort delivery</span></footer>
-</main>
-<script src="dashboard.js"></script>
-</body></html>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="referrer" content="no-referrer"><title>DevPulse — Developer dashboard</title><link rel="stylesheet" href="styles.css"></head><body>
+<header><a href="./" class="brand"><span class="logo">P</span> DevPulse<span class="brand-dot">.</span></a><span class="credit">Developed by Muhammad Taha</span></header>
+<main><nav class="view-tabs"><button id="github-tab" aria-pressed="true">GitHub workspace</button><button id="status-tab" aria-pressed="false">Service status</button></nav>
+<section id="github-view"><div class="heading"><div><h1>Your developer dashboard</h1><p>Track your repositories, recent commits, pull requests and CI activity.</p></div><button id="disconnect" hidden>Disconnect</button></div>
+<form id="connection" class="connect-panel"><h2>Connect GitHub</h2><p>Enter a public GitHub username, or connect private repositories using a read-only fine-grained personal access token.</p><div class="connect-fields"><label>GitHub username<input id="login" placeholder="your-username" autocomplete="off"></label><label>Optional access token<input id="token" type="password" placeholder="Fine-grained token" autocomplete="off"></label><button type="submit" id="connect">Connect</button></div><p class="help">For private repositories, <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener noreferrer">create a token</a> with selected repository access and read-only Metadata, Actions, Contents, Pull requests and Issues. The token stays in memory and is sent directly to GitHub; it is cleared on disconnect or reload.</p></form>
+<p id="github-status" role="status" aria-live="polite"></p>
+<section id="github-dashboard" hidden><div class="repo-toolbar"><div><h2 id="profile-name"></h2><label for="repo-select">Repository</label><select id="repo-select"></select></div><div class="refresh-controls"><label><input type="checkbox" id="auto-refresh"> Refresh every 60s</label><button id="refresh">Refresh</button></div></div><div id="github-metrics" class="metrics"></div><div class="dashboard-grid"><section class="service"><h2>Workflow runs</h2><div id="runs"></div></section><section class="service"><h2>Recent commits</h2><div id="commits"></div></section><section class="service"><h2>Open pull requests</h2><div id="pulls"></div></section></div></section>
+</section><section id="monitor-view" hidden><div class="heading"><div><h1>Service status</h1><p>View an existing DevPulse monitoring feed, including your own fork.</p></div><span class="updated" id="updated">No feed selected</span></div><form id="feed-form" class="connect-panel"><label>Public status.json URL<input id="feed-url" type="url" placeholder="https://your-site/status.json" required></label><button type="submit">Load monitoring feed</button><button type="button" id="sample-feed">View example service feed</button></form><section class="banner" id="banner" aria-live="polite"><span class="indicator"></span><div><strong id="overall">Select a monitoring feed</strong><p id="overall-detail">No service history loaded.</p></div></section><div class="metrics" id="metrics"></div><div class="section-title"><div><h2>Monitored services</h2><p>Availability history and current response times.</p></div><span id="window"></span></div><div id="services" class="services"></div><div class="section-title"><h2>Incident timeline</h2></div><section class="timeline" id="incidents"></section></section></main><script type="module" src="workspace.js"></script></body></html>
