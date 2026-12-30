@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-29T23:30:06+00:00",
+  "generated_at": "2026-12-30T03:43:49+00:00",
   "retention_days": 14,
   "monitors": [
     {
@@ -10,10 +10,10 @@
       "status": "up",
       "consecutive_failures": 0,
       "latest": {
-        "checked_at": "2026-12-29T23:30:06+00:00",
+        "checked_at": "2026-12-30T03:43:49+00:00",
         "ok": true,
         "status_code": 200,
-        "latency_ms": 442,
+        "latency_ms": 462,
         "error": null
       },
       "history": [
@@ -142,6 +142,13 @@
           "status_code": 200,
           "latency_ms": 442,
           "error": null
+        },
+        {
+          "checked_at": "2026-12-30T03:43:49+00:00",
+          "ok": true,
+          "status_code": 200,
+          "latency_ms": 462,
+          "error": null
         }
       ],
       "incidents": [],
@@ -156,10 +163,10 @@
       "status": "up",
       "consecutive_failures": 0,
       "latest": {
-        "checked_at": "2026-12-29T23:30:06+00:00",
+        "checked_at": "2026-12-30T03:43:49+00:00",
         "ok": true,
         "status_code": 200,
-        "latency_ms": 293,
+        "latency_ms": 182,
         "error": null
       },
       "history": [
@@ -287,6 +294,13 @@
           "ok": true,
           "status_code": 200,
           "latency_ms": 293,
+          "error": null
+        },
+        {
+          "checked_at": "2026-12-30T03:43:49+00:00",
+          "ok": true,
+          "status_code": 200,
+          "latency_ms": 182,
           "error": null
         }
       ],
