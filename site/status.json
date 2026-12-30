@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-30T03:43:49+00:00",
+  "generated_at": "2026-12-30T11:49:11+00:00",
   "retention_days": 14,
   "monitors": [
     {
@@ -10,10 +10,10 @@
       "status": "up",
       "consecutive_failures": 0,
       "latest": {
-        "checked_at": "2026-12-30T03:43:49+00:00",
+        "checked_at": "2026-12-30T11:49:11+00:00",
         "ok": true,
         "status_code": 200,
-        "latency_ms": 462,
+        "latency_ms": 324,
         "error": null
       },
       "history": [
@@ -149,11 +149,18 @@
           "status_code": 200,
           "latency_ms": 462,
           "error": null
+        },
+        {
+          "checked_at": "2026-12-30T11:49:11+00:00",
+          "ok": true,
+          "status_code": 200,
+          "latency_ms": 324,
+          "error": null
         }
       ],
       "incidents": [],
       "uptime_pct": 100.0,
-      "p95_ms": 1679
+      "p95_ms": 462
     },
     {
       "id": "documind",
@@ -163,10 +170,10 @@
       "status": "up",
       "consecutive_failures": 0,
       "latest": {
-        "checked_at": "2026-12-30T03:43:49+00:00",
+        "checked_at": "2026-12-30T11:49:11+00:00",
         "ok": true,
         "status_code": 200,
-        "latency_ms": 182,
+        "latency_ms": 148,
         "error": null
       },
       "history": [
@@ -302,11 +309,18 @@
           "status_code": 200,
           "latency_ms": 182,
           "error": null
+        },
+        {
+          "checked_at": "2026-12-30T11:49:11+00:00",
+          "ok": true,
+          "status_code": 200,
+          "latency_ms": 148,
+          "error": null
         }
       ],
       "incidents": [],
       "uptime_pct": 100.0,
-      "p95_ms": 1391
+      "p95_ms": 730
     }
   ]
 }
